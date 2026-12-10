@@ -49,7 +49,8 @@ jobs:
 
       - name: Set up cosign
         if: github.event_name != 'pull_request'
-        uses: sigstore/cosign-installer@v4
+        # No moving `v4` tag exists upstream; pin the release (Dependabot bumps it).
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Log in to ghcr
         if: github.event_name != 'pull_request'
