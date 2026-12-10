@@ -115,7 +115,7 @@ func main() {
 
 	http.Handle(*metricsPath, promhttp.Handler())
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`<html>
+		_, _ = w.Write([]byte(`<html>
 <head><title>Marstek Exporter</title></head>
 <body>
 <h1>Marstek Exporter</h1>
@@ -123,19 +123,19 @@ func main() {
 <h2>Devices</h2>
 <ul>`))
 		for _, dev := range stateManager.Snapshots() {
-			w.Write([]byte("<li>" + dev.Info.IP))
+			_, _ = w.Write([]byte("<li>" + dev.Info.IP))
 			if dev.Info.Device != "" {
-				w.Write([]byte(" - " + dev.Info.Device))
+				_, _ = w.Write([]byte(" - " + dev.Info.Device))
 			}
-			w.Write([]byte("</li>"))
+			_, _ = w.Write([]byte("</li>"))
 		}
-		w.Write([]byte(`</ul>
+		_, _ = w.Write([]byte(`</ul>
 </body>
 </html>`))
 	})
 	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("ok"))
+		_, _ = w.Write([]byte("ok"))
 	})
 
 	slog.Info("starting marstek exporter", "address", *listenAddr, "devices", len(clients))
