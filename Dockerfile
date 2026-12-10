@@ -3,7 +3,7 @@
 # Builder version is LITERAL, not an ARG: Dependabot's `docker` ecosystem only
 # parses `FROM` lines with a concrete tag, and keeping this current is the whole
 # point of .github/dependabot.yml. Bump via its PR, not by hand.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS build
 
 ARG TARGETOS
 ARG TARGETARCH

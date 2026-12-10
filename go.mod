@@ -1,6 +1,6 @@
 module github.com/loafoe/prometheus-marstek-exporter
 
-go 1.26.2
+go 1.27.5
 
 require (
 	github.com/loafoe/go-marstek v1.0.0
