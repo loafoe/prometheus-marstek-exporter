@@ -1,8 +1,9 @@
 # syntax=docker/dockerfile:1
 
-ARG GO_VERSION=1.26
-
-FROM --platform=$BUILDPLATFORM golang:${GO_VERSION}-alpine AS build
+# Builder version is LITERAL, not an ARG: Dependabot's `docker` ecosystem only
+# parses `FROM` lines with a concrete tag, and keeping this current is the whole
+# point of .github/dependabot.yml. Bump via its PR, not by hand.
+FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS build
 
 ARG TARGETOS
 ARG TARGETARCH

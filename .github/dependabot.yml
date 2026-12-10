@@ -1,0 +1,38 @@
+# Dependabot, not Renovate.
+#
+# Same choice as loafoe/caddy-token: GitHub's own bot needs no PAT/token secret,
+# runs against `GITHUB_TOKEN`, and opens PRs that trigger the CI in this repo
+# (a self-hosted Renovate needs a RENOVATE_TOKEN to get PRs that do that, which
+# is exactly the "crap" this file exists to avoid).
+#
+# PRs are grouped per ecosystem so a week of patch bumps is one PR, not eight.
+# https://docs.github.com/code-security/dependabot/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 5
+    groups:
+      go-dependencies:
+        patterns: ["*"]
+
+  # Updates the Go builder image in the Dockerfile. It only works because that
+  # FROM line carries a literal version (`golang:1.26-alpine`); a
+  # `golang:${GO_VERSION}-alpine` ARG is invisible to Dependabot.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      docker-images:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
