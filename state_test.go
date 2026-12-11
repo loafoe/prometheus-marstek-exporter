@@ -33,7 +33,7 @@ func startFakeDevice(t *testing.T, wifiMAC string) (string, int) {
 	if err != nil {
 		t.Fatalf("could not start the fake device: %v", err)
 	}
-	t.Cleanup(func() { conn.Close() })
+	t.Cleanup(func() { _ = conn.Close() })
 
 	go func() {
 		buf := make([]byte, 4096)

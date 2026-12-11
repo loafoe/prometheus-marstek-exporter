@@ -1,5 +1,10 @@
 # Prometheus Marstek Exporter
 
+[![test](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/test.yml/badge.svg)](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/test.yml)
+[![lint](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/lint.yml/badge.svg)](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/lint.yml)
+[![build](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/build.yml/badge.svg)](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/build.yml)
+[![codeql](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/codeql.yml/badge.svg)](https://github.com/loafoe/prometheus-marstek-exporter/actions/workflows/codeql.yml)
+
 A Prometheus exporter for [Marstek](https://eu.marstekenergy.com/) home battery systems. Collects metrics from Marstek batteries over local LAN using the [go-marstek](https://github.com/loafoe/go-marstek) client library.
 
 ## Metrics
@@ -184,6 +189,22 @@ scrape_configs:
 This project is not affiliated with, endorsed by, or connected to Marstek in any way. This is an independent, community-developed exporter based on publicly available API documentation.
 
 **USE AT YOUR OWN RISK.** This software interacts with battery hardware and energy systems. Improper use could potentially affect your battery system's operation. The authors and contributors are not responsible for any damage, data loss, or other issues that may arise from using this software. Always ensure you understand the commands you are sending to your device.
+
+## Development
+
+```bash
+make test     # go test ./...
+make lint     # golangci-lint run (same linter the lint workflow gates on)
+make build    # local binary with the version stamped in
+make image    # container image from the Dockerfile
+```
+
+CI (`.github/workflows/`) runs tests, `golangci-lint`, CodeQL, a dependency
+review on PRs, and builds the multi-arch image with `ko` — signing it with
+cosign and attesting an SBOM on every published tag. Dependency updates come
+from **Dependabot** (`.github/dependabot.yml`, grouped per ecosystem), not from
+a self-hosted Renovate: it needs no `RENOVATE_TOKEN`, its PRs trigger this CI,
+and Go/Docker/GitHub-Actions bumps arrive as one grouped PR each.
 
 ## License
 
